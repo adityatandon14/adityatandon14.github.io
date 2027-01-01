@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditya Tandon, software engineer</title>
+<meta name="description" content="I look for the step that holds everyone up, then I build the fix. Software engineer at J.P. Morgan in Bengaluru.">
+<meta property="og:title" content="Aditya Tandon, software engineer">
+<meta property="og:description" content="A car plant can afford one more bay. Where should it go?">
+<meta property="og:image" content="https://adityatandon14.github.io/assets/preview.png">
+<meta property="og:url" content="https://adityatandon14.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317322c'/%3E%3Cpath d='M9 6v20M23 6v20M9 26h14' stroke='%23f2b705' stroke-width='3' fill='none'/%3E%3Crect x='13' y='10' width='6' height='12' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to my work</a>
+<header class="top wrap">
+  <a class="name" href="/">Aditya Tandon</a>
+  <nav aria-label="Links">
+    <a href="https://github.com/adityatandon14">GitHub</a>
+    <a href="https://www.linkedin.com/in/adityatandon14">LinkedIn</a>
+    <a href="mailto:aditya.tandon.x11@gmail.com">Email</a>
+  </nav>
+</header>
+
+<main>
+<section class="wrap intro">
+  <h1>I look for the step that holds everyone up, then I build the fix.</h1>
+  <p>I’m a software engineer at J.P. Morgan in Bengaluru. Here’s the kind of problem I like.</p>
+</section>
+
+<section class="floor" aria-labelledby="puzzle">
+  <div class="wrap">
+    <h2 id="puzzle">A car plant can afford one more bay. Where should it go?</h2>
+    <p class="how">Finished cars go through these eight stations in order. Each red car stands for an hour a day that cars spend waiting for a station. <strong>Pick a station.</strong></p>
+    <div id="line" class="line" role="group" aria-label="Stations"></div>
+    <p id="answer" class="answer" aria-live="polite">Most people look for the longest queue.</p>
+    <noscript><p class="answer">The answer is calibration. It adds 5.6 cars a day. The longest queue is at alignment, and a bay there adds 0.4.</p></noscript>
+    <p class="source">The plant is made up. The numbers are the average of ten simulated days, run through <a href="https://github.com/adityatandon14/line-orchestrator">code you can read</a>.</p>
+  </div>
+</section>
+
+<section id="work" class="wrap part">
+  <h2>At J.P. Morgan</h2>
+  <p class="lead">My team runs the platform behind the bank’s investor conferences, where investors meet the companies they might put money into.</p>
+  <div class="stories">
+    <article>
+      <h3>Salespeople waited two hours for conference data</h3>
+      <p>They needed an engineer for every request. The plan to fix it was four engineers for four months. I asked for the project and shipped it alone in two weeks. It now takes five minutes, and 200+ salespeople use it.</p>
+    </article>
+    <article>
+      <h3>Twenty-one live apps needed the same difficult upgrade</h3>
+      <p>I did the first one by hand to learn the steps, then built AI agents to do them. They upgraded all 21 in seven days. Two of us spent another week checking every app, and found no mistakes.</p>
+    </article>
+    <article>
+      <h3>Investors needed an app, and building it ourselves looked unrealistic</h3>
+      <p>I built the first version in two weeks and showed it working. My team finished it. 200+ investment firms now use it to meet companies.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap part">
+  <h2>Things you can open</h2>
+  <ul class="projects">
+    <li>
+      <h3><a href="https://github.com/adityatandon14/pqc-scan">pqc-scan</a></h3>
+      <p>Quantum computers will break today’s encryption. This finds where your code uses it, and what will stop working when you replace it.</p>
+      <p class="found">Tested on 30 open-source projects. It found a login table that’s too small for the new signatures.</p>
+    </li>
+    <li>
+      <h3><a href="https://github.com/adityatandon14/quotecheck">quotecheck</a></h3>
+      <p>AI answers sometimes quote a document wrongly. This checks each quote word by word and says what changed.</p>
+      <p class="found">Fuzzy matching, the usual shortcut, let 573 of 772 false quotes through. This let none through.</p>
+    </li>
+    <li>
+      <h3><a href="https://github.com/adityatandon14/line-orchestrator">line-orchestrator</a></h3>
+      <p>Decides which car goes to which bay in a plant, and who waits. The puzzle above runs on it.</p>
+      <p class="found">Twenty cars can ask for the last bay at the same instant. Only one gets it.</p>
+    </li>
+    <li>
+      <h3><a href="https://github.com/adityatandon14/policy-radar">policy-radar</a></h3>
+      <p>Reads Indian policy news, works out if the money is real, and lists the companies that could gain.</p>
+      <p class="found">On 112 headlines it caught 7 of the 8 real events, with 9 false alarms.</p>
+    </li>
+    <li>
+      <h3><a href="https://github.com/adityatandon14/turnaround-tuesday">turnaround-tuesday</a></h3>
+      <p>Tests a well-known trading rule on 19 years of prices.</p>
+      <p class="found">Over those years it worked on the American market and failed on the Indian one, so I stopped using it.</p>
+    </li>
+  </ul>
+</section>
+
+<section class="wrap part before">
+  <h2>Before that</h2>
+  <p>At 19, two teammates and I built <a href="https://github.com/anurag1504t/URCBagdogra">online ordering for an Indian Air Force canteen</a>, so families could skip the queue during COVID. I studied electronics and data science at Manipal. In a research programme at the National University of Singapore, my team finished in the top 3 of 20.</p>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>Is one step holding everyone up where you work? <a href="mailto:aditya.tandon.x11@gmail.com">Email me about it</a></p>
+</footer>
+<script src="puzzle.js"></script>
+</body>
+</html>
