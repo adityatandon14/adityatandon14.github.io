@@ -1,14 +1,14 @@
 import { loadPyodide } from "https://cdn.jsdelivr.net/npm/pyodide@314.0.8/pyodide.mjs";
 
 const TRICKS = {
-  "Change the number": "a member must report a claim within 60 days of returning home",
-  "Lose the “not”": "The insurer shall refuse a claim only because it was reported late",
-  "Hide it behind “...”": "the insurer shall ... refuse a claim only because it was reported late",
-  "Swap who pays": "The first $150 of each claim is paid by the insurer",
+  "A changed number": "a member must report a claim within 60 days of returning home",
+  "A missing “not”": "The insurer shall refuse a claim only because it was reported late",
+  "A “not” hidden by “...”": "the insurer shall ... refuse a claim only because it was reported late",
+  "A swapped word": "The first $150 of each claim is paid by the insurer",
 };
 const $ = (id) => document.getElementById(id);
-const quote = $("quote"), source = $("source"), tried = new Set();
-let judge = null, timer, caught = 0, original = "";
+const quote = $("quote"), source = $("source");
+let judge = null, timer, original = "";
 
 function verdict(el, tone, head, body) {
   el.parentElement.className = tone;
@@ -25,12 +25,10 @@ function run() {
   verdict($("fuzzy"), fooled ? (exact ? "good" : "bad") : "good", fooled ? "Believes it" : "Rejects it", `${Math.floor(r.fuzzy)}% alike. It accepts 90% and up.`);
   const why = r.differences.map((d) => d.replace(/^(number|negative|words|note|\w+): /, "").replace(/^./, (c) => c.toUpperCase())).join(". ") || (r.ok ? "Every word is in the document." : "These words aren’t in the document.");
   verdict($("mine"), "good", r.ok ? (r.differences.length ? "It’s there, with a warning" : "Believes it") : "Caught it", why);
-  if (!r.ok && !tried.has(text)) { tried.add(text); caught++; }
-  $("tally").textContent = caught ? `Thrown out so far: ${caught}` : "";
   if (r.ok && !exact && !r.differences.length) {
     const body = `The document says:\n\n> ${source.value.trim().slice(0, 1500).replaceAll("\n", "\n> ")}\n\nThis quote got through:\n\n> ${text}\n\nWhy it's false:\n`;
-    const a = Object.assign(document.createElement("a"), { textContent: "Show me how you did it", href: `https://github.com/adityatandon14/quotecheck/issues/new?title=${encodeURIComponent("This one got through")}&body=${encodeURIComponent(body)}` });
-    $("next").append("Does that mean something the document doesn’t say? Then you’ve beaten it. ", a, ".");
+    const a = Object.assign(document.createElement("a"), { textContent: "report it", href: `https://github.com/adityatandon14/quotecheck/issues/new?title=${encodeURIComponent("This one got through")}&body=${encodeURIComponent(body)}` });
+    $("next").append("If that says something the document doesn’t, ", a, " and it becomes a test.");
   }
 }
 const soon = () => { clearTimeout(timer); timer = setTimeout(run, 450); };

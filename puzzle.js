@@ -139,23 +139,19 @@ function finish() {
 }
 
 function end() {
-  const lines = ["The line fooled you three times. That’s why you simulate before you pour concrete.", "One out of three. The queue is a very good liar.", "Two out of three. You were thinking about flow, not queues.", "Three out of three. I’d like to talk to you."];
+  const lines = ["The queue is misleading. That’s why it helps to simulate before building.", "You got one. The queue is misleading.", "You got two. You were looking at the flow, not the queue.", "You got all three. You were looking at the flow, not the queue."];
   $("step").textContent = `You got ${score} of ${ROUNDS.length}`;
   $("puzzle").textContent = lines[score];
   $("ask").textContent = "Two bays in the right places add 8.6 cars a day. One bay at the longest queue, the obvious place, adds 0.4.";
   line.hidden = true;
   choices.replaceChildren();
   hint.hidden = true; go.hidden = true;
-  const again = make("button", "go", "Copy a challenge for a friend"), replay = make("button", "hint", "Play again");
-  again.type = replay.type = "button";
-  again.addEventListener("click", async () => {
-    const text = `I got ${score} of 3 on this car factory puzzle. The obvious answer is worth 14 times less than the right one. https://adityatandon14.github.io`;
-    try { await navigator.clipboard.writeText(text); again.textContent = "Copied"; } catch { answer.replaceChildren(make("span", "", text)); }
-  });
+  const replay = make("button", "go", "Start again");
+  replay.type = "button";
   replay.addEventListener("click", () => location.reload());
-  const row = make("div", "act"); row.append(again, replay);
+  const row = make("div", "act"); row.append(replay);
   const more = make("span", "");
-  more.append("Now the real version: where is the calibration bay in your own team? ", Object.assign(make("a", "", "Tell me"), { href: "mailto:aditya.tandon.x11@gmail.com?subject=Our%20bottleneck" }), ", or ", Object.assign(make("a", "", "read the code"), { href: "https://github.com/adityatandon14/line-orchestrator" }), ".");
+  more.append("The same thing happens with code reviews and approvals. The full system is ", Object.assign(make("a", "", "on GitHub"), { href: "https://github.com/adityatandon14/line-orchestrator" }), ".");
   answer.replaceChildren(more, row);
   answer.classList.add("open");
 }

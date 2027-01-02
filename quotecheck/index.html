@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Get a lie past my checker</title>
-<meta name="description" content="Change a quote so it says something the document doesn't. Fuzzy matching will believe you. Will quotecheck?">
-<meta property="og:title" content="Get a lie past my checker">
-<meta property="og:description" content="Change a quote so it says something the document doesn't. Fuzzy matching will believe you. Will quotecheck?">
+<title>quotecheck: catch false quotes in AI answers</title>
+<meta name="description" content="Checks that every quote in an AI answer is really in the document. Runs in your browser.">
+<meta property="og:title" content="quotecheck: catch false quotes in AI answers">
+<meta property="og:description" content="Checks that every quote in an AI answer is really in the document. Runs in your browser.">
 <meta property="og:image" content="https://adityatandon14.github.io/quotecheck/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
@@ -16,32 +16,31 @@
 <header class="wrap top"><a class="name" href="../">Aditya Tandon</a><nav><a href="https://github.com/adityatandon14/quotecheck">Code on GitHub</a></nav></header>
 <main>
 <section class="wrap intro">
-  <h1>Get a lie past my checker.</h1>
-  <p>AI answers come with quotes that look like proof. Change this one so it says something the policy doesn’t. Fuzzy matching, a common way to check quotes, will often believe you. See if mine does.</p>
+  <h1>See quotecheck catch a false quote.</h1>
+  <p>AI answers come with quotes that look like proof. quotecheck compares each one with the document and shows what was changed. Both boxes can be edited.</p>
 </section>
 <section class="floor"><div class="wrap play">
   <div>
     <label for="source">The policy</label>
     <textarea id="source" class="source-text" spellcheck="false" rows="15"></textarea>
-    <p class="note">You can paste your own document here. It stays in your browser.</p>
+    <p class="note">Your own document works too. It stays in your browser.</p>
   </div>
   <div>
-    <label for="quote">Your quote</label>
-    <textarea id="quote" rows="4" spellcheck="false">a member must report a claim within 30 days of returning home</textarea>
-    <p class="note">Edit it, or start from a trick:</p>
+    <label for="quote">The AI’s quote</label>
+    <textarea id="quote" rows="4" spellcheck="false">a member must report a claim within 60 days of returning home</textarea>
+    <p class="note">Other ways a quote goes wrong:</p>
     <div id="tricks" class="choices"></div>
     <dl class="verdicts" aria-live="polite">
       <div><dt>Fuzzy matching</dt><dd id="fuzzy">Starting up…</dd></div>
       <div><dt>quotecheck</dt><dd id="mine">Loading Python into your browser. It takes a few seconds the first time.</dd></div>
     </dl>
-    <p id="tally" class="tally"></p>
     <p id="next" class="answer"></p>
   </div>
 </div></section>
 <section class="wrap about">
-  <h2>What you’re up against</h2>
-  <p>This page runs the same code as the <a href="https://github.com/adityatandon14/quotecheck">GitHub project</a>. There’s no AI in it. In my test of 772 altered quotes, fuzzy matching let 573 through. quotecheck lets none through now, and the first run let one through. So it can be beaten, and I’d like to know how.</p>
-  <p>If you find a way, it becomes a test with your name on it. If you’d use this, <a href="https://github.com/adityatandon14/quotecheck">a star on GitHub</a> helps other people find it.</p>
+  <h2>How well it works</h2>
+  <p>I altered 772 real quotes to change what they mean. Fuzzy matching, a common way to check quotes, believed 573 of them. quotecheck believes none. On the first run it believed one, which is now fixed.</p>
+  <p>It doesn’t use AI, so the same quote always gets the same answer. The code, the test and the limits are on <a href="https://github.com/adityatandon14/quotecheck">GitHub</a>.</p>
 </section>
 </main>
 <script type="module" src="play.js"></script>

@@ -27,34 +27,19 @@
 
 <main>
 <section class="wrap intro">
-  <h1>I look for the step that holds everyone up, then I build the fix.</h1>
-  <p>I’m a software engineer at J.P. Morgan in Bengaluru. Here’s the kind of problem I can’t leave alone. Three questions, and your gut will probably get the first one wrong.</p>
+  <h1>I find what’s really slowing things down, then I build the fix.</h1>
+  <p>I’m a software engineer at J.P. Morgan in Bengaluru. I also invest, read a lot, and build tools for problems I run into.</p>
 </section>
 
-<section class="floor" aria-labelledby="puzzle">
-  <div class="wrap">
-    <div class="brief">
-      <p class="story"><strong>BMW has moved <a href="https://www.automotiveworld.com/news/bmw-group-moves-one-million-cars-without-drivers-in-plants/">a million new cars</a> through its plants with nobody at the wheel.</strong> So who decides which car goes where? A friend in car manufacturing told me how big that problem is. We sat down and built a system for it. Now you run the line.</p>
-      <ul class="rules">
-        <li>Cars go through eight stations, in order. <strong>119 finish each day.</strong></li>
-        <li>Every yellow bay holds one car. The minutes are how long the work takes.</li>
-        <li>Each <span class="key">red car</span> is an hour a day that cars spend waiting for that station.</li>
-        <li><strong>A finished car can’t leave its bay until the next station has room.</strong></li>
-      </ul>
-    </div>
-    <p id="step" class="step">Question 1 of 3</p>
-    <h2 id="puzzle">You can afford one more bay. Where does it go?</h2>
-    <p id="ask" class="how">Pick a station, then build.</p>
-    <div id="line" class="line" role="group" aria-label="Stations"></div>
-    <div id="choices" class="choices" role="group" aria-label="Answers"></div>
-    <div id="answer" class="answer" aria-live="polite"></div>
-    <div class="act" hidden>
-      <button id="go" class="go" type="button" disabled>Build it here</button>
-      <button id="hint" class="hint" type="button">Give me a hint</button>
-    </div>
-    <noscript><p class="answer open">The answer is calibration. It adds 5.6 cars a day. The longest queue is at alignment, and a bay there adds 0.4.</p></noscript>
-    <p class="source">The bays and timings are made up. The answers are averages of ten simulated days, run through <a href="https://github.com/adityatandon14/line-orchestrator">code you can read</a>.</p>
+<section class="wrap part first" id="projects">
+  <h2>Projects</h2>
+  <div class="cards">
+    <a href="https://github.com/adityatandon14/policy-radar"><img src="assets/policy-radar.png" width="880" height="300" alt="policy-radar. Reads India’s policy news and lists the companies that could gain."></a>
+    <a href="https://github.com/adityatandon14/quotecheck"><img src="assets/quotecheck.png" width="880" height="300" alt="quotecheck. Checks that every quote in an AI answer is really in the document."></a>
+    <a href="https://github.com/adityatandon14/pqc-scan"><img src="assets/pqc-scan.png" width="880" height="300" alt="pqc-scan. Finds encryption in your code that quantum computers could break."></a>
+    <a href="https://github.com/adityatandon14/line-orchestrator"><img src="assets/line-orchestrator.png" width="880" height="300" alt="line-orchestrator. Decides which finished car goes to which test bay in a car plant."></a>
   </div>
+  <p class="also">quotecheck has a <a href="quotecheck/">live demo</a>. I also <a href="https://github.com/adityatandon14/turnaround-tuesday">tested a well-known trading rule</a> on 19 years of prices. It worked in the US and failed in India, so I never put money on it.</p>
 </section>
 
 <section id="work" class="wrap part">
@@ -76,45 +61,56 @@
   </div>
 </section>
 
-<section class="wrap part">
-  <h2>Things you can open</h2>
-  <ul class="projects">
-    <li>
-      <h3><a href="https://github.com/adityatandon14/policy-radar">policy-radar</a></h3>
-      <p>India approves ₹20,000 crore. The minister gets the headline. Who gets the money? This reads the news and names the companies.</p>
-      <p class="found">It started with my own savings. One stock I found by reading policy this way more than doubled in seven months. Others lost money, so a person makes the last call. The tool throws out nearly 80% of headlines and keeps 7 of the 8 that matter. <strong>I’ve left four puzzles in it that I haven’t solved. If you work in quant, try one.</strong></p>
-    </li>
-    <li>
-      <h3><a href="https://github.com/adityatandon14/quotecheck">quotecheck</a></h3>
-      <p>The AI says “within 60 days” and gives you a page number. The policy says 30. Would you have checked?</p>
-      <p class="found">The usual shortcut, fuzzy matching, let 573 of 772 false quotes through. This let none through. <strong><a href="quotecheck/">Try to get a lie past it</a>, right in your browser.</strong></p>
-    </li>
-    <li>
-      <h3><a href="https://github.com/adityatandon14/pqc-scan">pqc-scan</a></h3>
-      <p>Someone can record your encrypted traffic today and read it once quantum computers can break it. This finds where you’re exposed.</p>
-      <p class="found">A signature goes from 64 bytes to 3,309. It found a login table, in a library many sites use, that won’t fit the new ones. <strong>Yours might not either.</strong></p>
-    </li>
-    <li>
-      <h3><a href="https://github.com/adityatandon14/line-orchestrator">line-orchestrator</a></h3>
-      <p>The system behind the puzzle above. It decides which car goes to which bay, and who waits.</p>
-      <p class="found">Twenty cars can ask for the last bay at the same instant. Only one gets it.</p>
-    </li>
-    <li>
-      <h3><a href="https://github.com/adityatandon14/turnaround-tuesday">turnaround-tuesday</a></h3>
-      <p>“Buy a weak Monday, sell on Tuesday.” I nearly put money on it, so I tested it on 19 years of prices first.</p>
-      <p class="found">It worked in America and failed in India. There, random signals did just as well 45% of the time. So I never put money on it.</p>
-    </li>
-  </ul>
+<section class="floor" aria-labelledby="factory">
+  <div class="wrap">
+    <h2 id="factory">A problem I like: the car factory</h2>
+    <div class="brief">
+      <p class="story">New cars have to be tested before they leave the plant, and they get stuck behind each other on the way. A friend in car manufacturing told me how big a problem that is, and we built <a href="https://github.com/adityatandon14/line-orchestrator">a system for it</a>. This is a small version of that line.</p>
+      <ul class="rules">
+        <li>Cars go through eight stations, in order. <strong>119 finish each day.</strong></li>
+        <li>Every yellow bay holds one car. The minutes are how long the work takes.</li>
+        <li>Each <span class="key">red car</span> is an hour a day that cars spend waiting for that station.</li>
+        <li><strong>A finished car can’t leave its bay until the next station has room.</strong></li>
+      </ul>
+    </div>
+    <p id="step" class="step">Question 1 of 3</p>
+    <h3 id="puzzle">You can afford one more bay. Where does it go?</h3>
+    <p id="ask" class="how">Pick a station, then build.</p>
+    <div id="line" class="line" role="group" aria-label="Stations"></div>
+    <div id="choices" class="choices" role="group" aria-label="Answers"></div>
+    <div id="answer" class="answer" aria-live="polite"></div>
+    <div class="act" hidden>
+      <button id="go" class="go" type="button" disabled>Build it here</button>
+      <button id="hint" class="hint" type="button">Give me a hint</button>
+    </div>
+    <noscript><p class="answer open">The answer is calibration. It adds 5.6 cars a day. The longest queue is at alignment, and a bay there adds 0.4.</p></noscript>
+    <p class="source">The bays and timings are made up. The answers are averages of ten simulated days, run through <a href="https://github.com/adityatandon14/line-orchestrator">code you can read</a>.</p>
+  </div>
 </section>
 
-<section class="wrap part before">
-  <h2>Before that</h2>
-  <p>At 19, two teammates and I built <a href="https://github.com/anurag1504t/URCBagdogra">online ordering for an Indian Air Force canteen</a>, so families could skip the queue during COVID. I studied electronics and data science at Manipal. In a research programme at the National University of Singapore, my team finished in the top 3 of 20.</p>
+
+<section class="wrap part about" id="about">
+  <h2>Outside work</h2>
+  <div class="stories">
+    <article>
+      <h3>Investing</h3>
+      <p>I started at 16. I build my own models, and I look for the companies that supply a boom rather than the ones in the headlines. I wrote about that in <a href="https://youwilldoit.substack.com/p/when-everyone-digs-for-gold-sell">When Everyone Digs for Gold, Sell Shovels</a>.</p>
+    </article>
+    <article>
+      <h3>Reading</h3>
+      <p>Neuroscience and psychology, and what they say about how people invest. <cite>The Black Swan</cite> changed how I think about problems. Lately I’m interested in Kissinger and Robert Greene.</p>
+    </article>
+    <article>
+      <h3>Background</h3>
+      <p>I studied electronics and data science at Manipal. In a research programme at the National University of Singapore, my team finished in the top 3 of 20. At 19, two teammates and I built <a href="https://github.com/anurag1504t/URCBagdogra">online ordering for an Indian Air Force canteen</a> during COVID.</p>
+    </article>
+  </div>
+  <p class="also">I also play chess and poker, and I’ve just started kickboxing.</p>
 </section>
 </main>
 
 <footer class="wrap">
-  <p>Is one step holding everyone up where you work? <a href="mailto:aditya.tandon.x11@gmail.com">Email me about it</a></p>
+  <p><a href="mailto:aditya.tandon.x11@gmail.com">aditya.tandon.x11@gmail.com</a></p>
 </footer>
 <script src="puzzle.js"></script>
 </body>

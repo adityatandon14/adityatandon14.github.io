@@ -60,6 +60,12 @@ h3{font-size:1.0625rem;line-height:1.35;font-weight:650}
 
 .part{padding-top:clamp(3rem,8vw,5.5rem)}
 .lead{margin-top:.6rem;max-width:58ch;color:var(--soft)}
+.first{padding-top:0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.5rem}
+.cards a{display:block;border-radius:10px}.cards img{display:block;width:100%;height:auto}.cards a:hover img{opacity:.92}
+.also{margin-top:1.5rem;max-width:70ch;color:var(--soft)}
+#factory{margin-bottom:1.25rem}#puzzle{font-size:1.5rem;line-height:1.2}
+.part+.floor{margin-top:clamp(3rem,8vw,5.5rem)}
 .stories{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:2rem}
 .stories p{margin-top:.5rem}
 .projects{list-style:none;padding:0;margin-top:1.5rem}
@@ -70,6 +76,7 @@ h3{font-size:1.0625rem;line-height:1.35;font-weight:650}
 footer{margin-top:clamp(3.5rem,9vw,6rem);padding-block:2.5rem;border-top:4px solid var(--paint);font-size:1.25rem}
 
 @media (max-width:800px){
+  .cards{grid-template-columns:1fr}
   .stories,.brief{grid-template-columns:1fr;gap:1.75rem}
   .projects li{grid-template-columns:1fr;gap:.35rem}
   .line{grid-template-columns:1fr;gap:.15rem;margin-inline:-.5rem}
