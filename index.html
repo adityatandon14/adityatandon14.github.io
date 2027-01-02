@@ -6,7 +6,7 @@
 <title>Aditya Tandon, software engineer</title>
 <meta name="description" content="I look for the step that holds everyone up, then I build the fix. Software engineer at J.P. Morgan in Bengaluru.">
 <meta property="og:title" content="Aditya Tandon, software engineer">
-<meta property="og:description" content="A car plant can afford one more bay. Where should it go?">
+<meta property="og:description" content="You run a car factory. You can afford one more bay. The obvious answer is worth 14 times less than the right one.">
 <meta property="og:image" content="https://adityatandon14.github.io/assets/preview.png">
 <meta property="og:url" content="https://adityatandon14.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,17 +28,32 @@
 <main>
 <section class="wrap intro">
   <h1>I look for the step that holds everyone up, then I build the fix.</h1>
-  <p>I’m a software engineer at J.P. Morgan in Bengaluru. Here’s the kind of problem I like.</p>
+  <p>I’m a software engineer at J.P. Morgan in Bengaluru. Here’s the kind of problem I can’t leave alone. Three questions, and your gut will probably get the first one wrong.</p>
 </section>
 
 <section class="floor" aria-labelledby="puzzle">
   <div class="wrap">
-    <h2 id="puzzle">A car plant can afford one more bay. Where should it go?</h2>
-    <p class="how">Finished cars go through these eight stations in order. Each red car stands for an hour a day that cars spend waiting for a station. <strong>Pick a station.</strong></p>
+    <div class="brief">
+      <p class="story"><strong>BMW has moved <a href="https://www.automotiveworld.com/news/bmw-group-moves-one-million-cars-without-drivers-in-plants/">a million new cars</a> through its plants with nobody at the wheel.</strong> So who decides which car goes where? A friend in car manufacturing told me how big that problem is. We sat down and built a system for it. Now you run the line.</p>
+      <ul class="rules">
+        <li>Cars go through eight stations, in order. <strong>119 finish each day.</strong></li>
+        <li>Every yellow bay holds one car. The minutes are how long the work takes.</li>
+        <li>Each <span class="key">red car</span> is an hour a day that cars spend waiting for that station.</li>
+        <li><strong>A finished car can’t leave its bay until the next station has room.</strong></li>
+      </ul>
+    </div>
+    <p id="step" class="step">Question 1 of 3</p>
+    <h2 id="puzzle">You can afford one more bay. Where does it go?</h2>
+    <p id="ask" class="how">Pick a station, then build.</p>
     <div id="line" class="line" role="group" aria-label="Stations"></div>
-    <p id="answer" class="answer" aria-live="polite">Most people look for the longest queue.</p>
-    <noscript><p class="answer">The answer is calibration. It adds 5.6 cars a day. The longest queue is at alignment, and a bay there adds 0.4.</p></noscript>
-    <p class="source">The bays and timings are made up. The numbers are the average of ten simulated days, run through <a href="https://github.com/adityatandon14/line-orchestrator">code you can read</a>.</p>
+    <div id="choices" class="choices" role="group" aria-label="Answers"></div>
+    <div id="answer" class="answer" aria-live="polite"></div>
+    <div class="act" hidden>
+      <button id="go" class="go" type="button" disabled>Build it here</button>
+      <button id="hint" class="hint" type="button">Give me a hint</button>
+    </div>
+    <noscript><p class="answer open">The answer is calibration. It adds 5.6 cars a day. The longest queue is at alignment, and a bay there adds 0.4.</p></noscript>
+    <p class="source">The bays and timings are made up. The answers are averages of ten simulated days, run through <a href="https://github.com/adityatandon14/line-orchestrator">code you can read</a>.</p>
   </div>
 </section>
 
@@ -65,29 +80,29 @@
   <h2>Things you can open</h2>
   <ul class="projects">
     <li>
-      <h3><a href="https://github.com/adityatandon14/pqc-scan">pqc-scan</a></h3>
-      <p>Quantum computers will break today’s encryption. This finds where your code uses it, and what will stop working when you replace it.</p>
-      <p class="found">Tested on 30 open-source projects. It found a login table that’s too small for the new signatures.</p>
+      <h3><a href="https://github.com/adityatandon14/policy-radar">policy-radar</a></h3>
+      <p>India approves ₹20,000 crore. The minister gets the headline. Who gets the money? This reads the news and names the companies.</p>
+      <p class="found">It started with my own savings. One stock I found by reading policy this way more than doubled in seven months. Others lost money, so a person makes the last call. The tool throws out nearly 80% of headlines and keeps 7 of the 8 that matter. <strong>I’ve left four puzzles in it that I haven’t solved. If you work in quant, try one.</strong></p>
     </li>
     <li>
       <h3><a href="https://github.com/adityatandon14/quotecheck">quotecheck</a></h3>
-      <p>AI answers sometimes quote a document wrongly. This checks each quote word by word and says what changed.</p>
-      <p class="found">Fuzzy matching, the usual shortcut, let 573 of 772 false quotes through. This let none through.</p>
+      <p>The AI says “within 60 days” and gives you a page number. The policy says 30. Would you have checked?</p>
+      <p class="found">The usual shortcut, fuzzy matching, let 573 of 772 false quotes through. This let none through. <strong>Write one that beats it and I’ll add it to the tests.</strong></p>
+    </li>
+    <li>
+      <h3><a href="https://github.com/adityatandon14/pqc-scan">pqc-scan</a></h3>
+      <p>Someone can record your encrypted traffic today and read it once quantum computers can break it. This finds where you’re exposed.</p>
+      <p class="found">A signature goes from 64 bytes to 3,309. It found a login table, in a library many sites use, that won’t fit the new ones. <strong>Yours might not either.</strong></p>
     </li>
     <li>
       <h3><a href="https://github.com/adityatandon14/line-orchestrator">line-orchestrator</a></h3>
-      <p>Decides which car goes to which bay in a plant, and who waits. The puzzle above runs on it.</p>
+      <p>The system behind the puzzle above. It decides which car goes to which bay, and who waits.</p>
       <p class="found">Twenty cars can ask for the last bay at the same instant. Only one gets it.</p>
     </li>
     <li>
-      <h3><a href="https://github.com/adityatandon14/policy-radar">policy-radar</a></h3>
-      <p>Reads Indian policy news, works out if the money is real, and lists the companies that could gain.</p>
-      <p class="found">On 112 headlines it caught 7 of the 8 real events, with 9 false alarms.</p>
-    </li>
-    <li>
       <h3><a href="https://github.com/adityatandon14/turnaround-tuesday">turnaround-tuesday</a></h3>
-      <p>Tests a well-known trading rule on 19 years of prices.</p>
-      <p class="found">Over those years it worked on the American market and failed on the Indian one, so I stopped using it.</p>
+      <p>“Buy a weak Monday, sell on Tuesday.” I nearly put money on it, so I tested it on 19 years of prices first.</p>
+      <p class="found">It worked in America and failed in India. There, random signals did just as well 45% of the time. So I never put money on it.</p>
     </li>
   </ul>
 </section>
