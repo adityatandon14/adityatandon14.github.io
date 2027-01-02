@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>quoteproof: catch false quotes in AI answers</title>
+<meta name="description" content="Checks that every quote in an AI answer is really in the document. Runs in your browser.">
+<meta property="og:title" content="quoteproof: catch false quotes in AI answers">
+<meta property="og:description" content="Checks that every quote in an AI answer is really in the document. Runs in your browser.">
+<meta property="og:image" content="https://adityatandon14.github.io/quoteproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<header class="wrap top"><a class="name" href="../">Aditya Tandon</a><nav><a href="https://github.com/adityatandon14/quoteproof">Code on GitHub</a></nav></header>
+<main>
+<section class="wrap intro">
+  <h1>See quoteproof catch a false quote.</h1>
+  <p>AI answers come with quotes that look like proof. quoteproof compares each one with the document and shows what was changed. Both boxes can be edited.</p>
+</section>
+<section class="floor"><div class="wrap play">
+  <div>
+    <label for="source">The policy</label>
+    <textarea id="source" class="source-text" spellcheck="false" rows="15"></textarea>
+    <p class="note">Your own document works too. It stays in your browser.</p>
+  </div>
+  <div>
+    <label for="quote">The AI’s quote</label>
+    <textarea id="quote" rows="4" spellcheck="false">a member must report a claim within 60 days of returning home</textarea>
+    <p class="note">Other ways a quote goes wrong:</p>
+    <div id="tricks" class="choices"></div>
+    <dl class="verdicts" aria-live="polite">
+      <div><dt>Fuzzy matching</dt><dd id="fuzzy">Starting up…</dd></div>
+      <div><dt>quoteproof</dt><dd id="mine">Loading Python into your browser. It takes a few seconds the first time.</dd></div>
+    </dl>
+    <p id="next" class="answer"></p>
+  </div>
+</div></section>
+<section class="wrap about">
+  <h2>How well it works</h2>
+  <p>I altered 772 real quotes to change what they mean. Fuzzy matching, a common way to check quotes, believed 573 of them. quoteproof believes none. On the first run it believed one, which is now fixed.</p>
+  <p>It doesn’t use AI, so the same quote always gets the same answer. The code, the test and the limits are on <a href="https://github.com/adityatandon14/quoteproof">GitHub</a>.</p>
+</section>
+</main>
+<script type="module" src="play.js"></script>
+</body>
+</html>

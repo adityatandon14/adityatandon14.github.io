@@ -1,4 +1,4 @@
-// Every number here comes from docs/simulation.txt and docs/puzzle.txt in github.com/adityatandon14/line-orchestrator.
+// Every number here comes from docs/simulation.txt and docs/puzzle.txt in github.com/adityatandon14/car-line-orchestrator.
 // waited: minutes a day that cars spend waiting for the station. gain: extra cars a day from one more bay.
 const STATIONS = [
   { name: "Assembly", bays: 2, work: 8, waited: 0, gain: [0.1, 0.3] },
@@ -151,7 +151,7 @@ function end() {
   replay.addEventListener("click", () => location.reload());
   const row = make("div", "act"); row.append(replay);
   const more = make("span", "");
-  more.append("The same thing happens with code reviews and approvals. The full system is ", Object.assign(make("a", "", "on GitHub"), { href: "https://github.com/adityatandon14/line-orchestrator" }), ".");
+  more.append("The same thing happens with code reviews and approvals. The full system is ", Object.assign(make("a", "", "on GitHub"), { href: "https://github.com/adityatandon14/car-line-orchestrator" }), ".");
   answer.replaceChildren(more, row);
   answer.classList.add("open");
 }

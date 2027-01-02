@@ -27,7 +27,7 @@ function run() {
   verdict($("mine"), "good", r.ok ? (r.differences.length ? "It’s there, with a warning" : "Believes it") : "Caught it", why);
   if (r.ok && !exact && !r.differences.length) {
     const body = `The document says:\n\n> ${source.value.trim().slice(0, 1500).replaceAll("\n", "\n> ")}\n\nThis quote got through:\n\n> ${text}\n\nWhy it's false:\n`;
-    const a = Object.assign(document.createElement("a"), { textContent: "report it", href: `https://github.com/adityatandon14/quotecheck/issues/new?title=${encodeURIComponent("This one got through")}&body=${encodeURIComponent(body)}` });
+    const a = Object.assign(document.createElement("a"), { textContent: "report it", href: `https://github.com/adityatandon14/quoteproof/issues/new?title=${encodeURIComponent("This one got through")}&body=${encodeURIComponent(body)}` });
     $("next").append("If that says something the document doesn’t, ", a, " and it becomes a test.");
   }
 }
@@ -47,14 +47,14 @@ try {
   const [py, policy, fuzzy, ...files] = await Promise.all([loadPyodide(), get("policy.txt"), get("fuzzy.py"), ...names.map((n) => get(`py/${n}.py`))]);
   original = policy.split("\n").slice(2).join("\n").trim().split(/\n\s*\n/).map((x) => x.replace(/\s+/g, " ")).join("\n\n");
   source.value ||= original;
-  py.FS.mkdirTree("/home/pyodide/quotecheck");
-  names.forEach((n, i) => py.FS.writeFile(`/home/pyodide/quotecheck/${n}.py`, files[i]));
+  py.FS.mkdirTree("/home/pyodide/quoteproof");
+  names.forEach((n, i) => py.FS.writeFile(`/home/pyodide/quoteproof/${n}.py`, files[i]));
   py.FS.writeFile("/home/pyodide/fuzzy.py", fuzzy);
   judge = py.runPython(`
 import json, sys
 sys.path.insert(0, "/home/pyodide")
 from functools import lru_cache
-from quotecheck import Source, check
+from quoteproof import Source, check
 from fuzzy import score, flat
 
 read = lru_cache(maxsize=4)(Source)
